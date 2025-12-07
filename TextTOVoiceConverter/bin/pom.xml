@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.0</version>
+        <relativePath/>
+    </parent>
+    
+    <groupId>com.texttospeech</groupId>
+    <artifactId>text-to-voice-converter</artifactId>
+    <version>1.0.0</version>
+    <name>TextToVoiceConverter</name>
+    <description>Text to Speech Converter using FreeTTS</description>
+    
+    <properties>
+        <java.version>17</java.version>
+    </properties>
+    
+    <repositories>
+        <!-- Repository for FreeTTS -->
+        <repository>
+            <id>de-sciss-repo</id>
+            <name>de.sciss Maven Repository</name>
+            <url>https://raw.github.com/Sciss/maven2/main</url>
+        </repository>
+    </repositories>
+    
+    <dependencies>
+        <!-- Spring Boot Web Starter -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        
+        <!-- Spring Boot Thymeleaf -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+        
+        <!-- FreeTTS Core -->
+        <dependency>
+            <groupId>de.sciss</groupId>
+            <artifactId>freetts</artifactId>
+            <version>1.2.2</version>
+        </dependency>
+        
+        <!-- FreeTTS Voice (en_us) -->
+        <dependency>
+            <groupId>de.sciss</groupId>
+            <artifactId>freetts-en_us</artifactId>
+            <version>1.2.2</version>
+        </dependency>
+        
+        <!-- CMU Lexicon (required by FreeTTS) -->
+        <dependency>
+            <groupId>de.sciss</groupId>
+            <artifactId>freetts-cmulex</artifactId>
+            <version>1.2.2</version>
+        </dependency>
+        
+        <!-- Spring Boot DevTools -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+        
+        <!-- Lombok (optional, for cleaner code) -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+    
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
